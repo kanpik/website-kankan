@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450">
+  <defs>
+    <linearGradient id="bg5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5F8"/>
+      <stop offset="100%" stop-color="#FFB3CF"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg5)"/>
+  <g transform="translate(300,190)">
+    <circle cx="-40" cy="0" r="48" fill="#FF69B4" opacity="0.25"/>
+    <circle cx="40" cy="0" r="48" fill="#FF4D6D" opacity="0.25"/>
+    <path d="M0 -68 L18 -18 L70 -18 L28 14 L44 64 L0 34 L-44 64 L-28 14 L-70 -18 L-18 -18 Z" fill="#FFD700" opacity="0.9"/>
+    <circle cx="0" cy="2" r="16" fill="#FFFFFF" opacity="0.85"/>
+  </g>
+  <text x="300" y="345" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#9E1946" font-weight="bold">Under Starry Nights</text>
+  <text x="300" y="378" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#B53864">Replace with assets/images/memory-5.jpg</text>
+</svg>

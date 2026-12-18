@@ -1,0 +1,199 @@
+/* ==========================================================================
+   SLIDESHOW POLAROID CAPTION FONT (BOOK ANTIQUA ITALIC)
+   ========================================================================== */
+
+#slideshow-caption.polaroid-caption {
+  font-family: 'Book Antiqua', Palatino, 'Palatino Linotype', Georgia, serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  color: #ff1493;
+}
+
+/* ==========================================================================
+   CLOSING NOTE CONTAINER BELOW MEMORIES GRID (DECORATED + SHIMMER EFFECT)
+   ========================================================================== */
+
+.memories-closing-note {
+  position: relative;
+  overflow: hidden;
+  margin-top: 38px;
+  padding: 34px 36px 30px;
+  text-align: center;
+  border-radius: 28px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 236, 245, 0.88) 55%, rgba(255, 245, 250, 0.94) 100%);
+  border: 1.5px solid rgba(255, 148, 203, 0.52);
+  box-shadow:
+    0 18px 42px rgba(255, 105, 180, 0.18),
+    0 0 28px rgba(255, 182, 219, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.memories-closing-note::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -70%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-18deg);
+  animation: closingNoteShimmer 6.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes closingNoteShimmer {
+  0%, 55% {
+    left: -70%;
+  }
+  100% {
+    left: 135%;
+  }
+}
+
+.memories-closing-note:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 105, 180, 0.72);
+  box-shadow:
+    0 24px 52px rgba(255, 20, 147, 0.22),
+    0 0 36px rgba(255, 130, 198, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.closing-note-sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.closing-deco {
+  position: absolute;
+  font-size: 1.15rem;
+  opacity: 0.8;
+  filter: drop-shadow(0 2px 6px rgba(255, 105, 180, 0.3));
+  animation: closingDecoFloat 3.8s ease-in-out infinite;
+}
+
+.closing-deco-tl {
+  top: 14px;
+  left: 18px;
+}
+
+.closing-deco-tr {
+  top: 14px;
+  right: 18px;
+  animation-delay: 0.9s;
+}
+
+.closing-deco-bl {
+  bottom: 14px;
+  left: 20px;
+  animation-delay: 1.8s;
+}
+
+.closing-deco-br {
+  bottom: 14px;
+  right: 20px;
+  animation-delay: 2.6s;
+}
+
+@keyframes closingDecoFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-5px) scale(1.1);
+  }
+}
+
+.closing-note-badge {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 5px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255, 105, 180, 0.14), rgba(255, 20, 147, 0.08));
+  border: 1px solid rgba(255, 105, 180, 0.3);
+  color: #c2185b;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.closing-note-divider {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 auto 16px;
+  max-width: 240px;
+}
+
+.closing-note-divider-bottom {
+  margin: 18px auto 0;
+}
+
+.closing-divider-line {
+  flex: 1;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, rgba(255, 105, 180, 0.55), transparent);
+}
+
+.closing-divider-heart {
+  font-size: 0.95rem;
+  animation: closingHeartPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes closingHeartPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+.memories-closing-text {
+  position: relative;
+  z-index: 1;
+  margin: 0 auto;
+  max-width: 780px;
+  font-size: 1.02rem;
+  line-height: 1.85;
+  color: #512038;
+  font-weight: 500;
+}
+
+@media (max-width: 600px) {
+  .memories-closing-note {
+    margin-top: 28px;
+    padding: 26px 20px 24px;
+  }
+
+  .closing-deco {
+    font-size: 0.95rem;
+  }
+
+  .memories-closing-text {
+    font-size: 0.94rem;
+    line-height: 1.75;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .memories-closing-note::before,
+  .closing-deco,
+  .closing-divider-heart {
+    animation: none;
+  }
+}

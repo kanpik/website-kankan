@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="p2" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFD1E3"/>
+      <stop offset="100%" stop-color="#FFF0F5"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#p2)"/>
+  <circle cx="300" cy="240" r="120" fill="#FFD700" opacity="0.28"/>
+  <g transform="translate(300,240)">
+    <circle cx="-46" cy="0" r="56" fill="#FF69B4" opacity="0.88"/>
+    <circle cx="46" cy="0" r="56" fill="#FF1493" opacity="0.82"/>
+    <path d="M0 78 C0 78 -56 36 -56 4 C-56 -16 -40 -30 -22 -30 C-10 -30 -3 -24 0 -16 C3 -24 10 -30 22 -30 C40 -30 56 -16 56 4 C56 36 0 78 0 78 Z" fill="#FFFFFF" opacity="0.9"/>
+  </g>
+  <text x="300" y="450" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#8E1442" font-weight="bold">Memory Photo 02</text>
+  <text x="300" y="486" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#A62B5A">assets/images/memories/foto2.jpg</text>
+</svg>

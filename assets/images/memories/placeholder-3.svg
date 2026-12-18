@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="p3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF0F5"/>
+      <stop offset="100%" stop-color="#FF85B3"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#p3)"/>
+  <g transform="translate(300,240)">
+    <rect x="-110" y="-76" width="220" height="152" rx="22" fill="#FFFFFF" opacity="0.92"/>
+    <circle cx="0" cy="4" r="44" fill="#FF69B4"/>
+    <circle cx="0" cy="4" r="24" fill="#FF1493"/>
+    <circle cx="68" cy="-42" r="10" fill="#FFD700"/>
+  </g>
+  <text x="300" y="450" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#8E1442" font-weight="bold">Memory Photo 03</text>
+  <text x="300" y="486" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#A62B5A">assets/images/memories/foto3.jpg</text>
+</svg>

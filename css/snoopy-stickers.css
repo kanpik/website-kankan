@@ -1,0 +1,195 @@
+/* ==========================================================================
+   TRANSPARENT SNOOPY STICKERS & ANIMATED GIF DECORATIONS
+   ========================================================================== */
+
+.snoopy-sticker {
+  display: block;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 8px 16px rgba(214, 28, 108, 0.2));
+  transition: transform 0.3s ease;
+}
+
+.snoopy-float {
+  animation: snoopyBob 4.2s ease-in-out infinite;
+}
+
+.snoopy-float-delay {
+  animation: snoopyBob 4.6s ease-in-out 1.1s infinite;
+}
+
+@keyframes snoopyBob {
+  0%, 100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(1.5deg);
+  }
+}
+
+/* --- 1. Music Section: stiker-4 (Snoopy playing guitar) --- */
+.music-section {
+  position: relative;
+}
+
+.snoopy-music-guitar {
+  width: 112px;
+  height: auto;
+  margin: 10px auto 0;
+}
+
+@media (min-width: 1060px) {
+  .snoopy-music-guitar {
+    position: absolute;
+    left: -108px;
+    top: 50%;
+    margin: 0;
+    width: 118px;
+    transform: translateY(-50%);
+    animation: snoopySideBob 4.4s ease-in-out infinite;
+  }
+}
+
+@keyframes snoopySideBob {
+  0%, 100% {
+    transform: translateY(-50%) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(calc(-50% - 8px)) rotate(2deg);
+  }
+}
+
+/* --- 2. Birthday Card: hbd.gif (top banner) & stiker-5 (love letter) --- */
+.birthday-card-section {
+  position: relative;
+}
+
+.snoopy-hbd-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 14px auto 10px;
+}
+
+.snoopy-hbd-gif {
+  width: clamp(165px, 34vw, 225px);
+  height: auto;
+}
+
+.birthday-card {
+  position: relative;
+}
+
+.snoopy-card-letter {
+  width: 105px;
+  height: auto;
+  margin: 14px auto 0;
+}
+
+@media (min-width: 760px) {
+  .snoopy-card-letter {
+    position: absolute;
+    right: -28px;
+    bottom: -18px;
+    margin: 0;
+    width: 122px;
+    z-index: 3;
+  }
+}
+
+/* --- 3. Gift Box Section: stiker-2 (Love you) & transparan.gif (Dancing) --- */
+.gift-wrapper {
+  position: relative;
+}
+
+.snoopy-gift-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 12px;
+}
+
+.snoopy-gift-love {
+  width: 96px;
+  height: auto;
+}
+
+.snoopy-gift-dance {
+  width: 112px;
+  height: auto;
+}
+
+@media (min-width: 960px) {
+  .snoopy-gift-row {
+    display: contents;
+  }
+
+  .snoopy-gift-love {
+    position: absolute;
+    left: 24px;
+    top: 26px;
+    width: 112px;
+    z-index: 2;
+  }
+
+  .snoopy-gift-dance {
+    position: absolute;
+    right: 22px;
+    top: 22px;
+    width: 130px;
+    z-index: 2;
+  }
+}
+
+/* --- 4. Memories Section: stiker-1 (Cake) & stiker-3 (Hearts kiss) --- */
+.memories-header {
+  position: relative;
+}
+
+.snoopy-memories-cake {
+  width: 105px;
+  height: auto;
+  margin: 12px auto 0;
+}
+
+@media (min-width: 900px) {
+  .snoopy-memories-cake {
+    position: absolute;
+    right: 12px;
+    top: -12px;
+    margin: 0;
+    width: 120px;
+  }
+}
+
+.memories-closing-wrap {
+  position: relative;
+}
+
+.snoopy-closing-hearts {
+  width: 94px;
+  height: auto;
+  margin: 16px auto 0;
+}
+
+@media (min-width: 860px) {
+  .snoopy-closing-hearts {
+    position: absolute;
+    right: -22px;
+    bottom: -16px;
+    margin: 0;
+    width: 112px;
+    z-index: 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snoopy-float,
+  .snoopy-float-delay,
+  .snoopy-music-guitar {
+    animation: none;
+  }
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF0F5"/>
+      <stop offset="55%" stop-color="#FFB6D0"/>
+      <stop offset="100%" stop-color="#FF7EB3"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg2)"/>
+  <circle cx="480" cy="95" r="42" fill="#FFD700" opacity="0.35"/>
+  <circle cx="480" cy="95" r="28" fill="#FFF7D6" opacity="0.85"/>
+  <g transform="translate(300,195)">
+    <rect x="-85" y="-55" width="170" height="115" rx="18" fill="#FFFFFF" opacity="0.92"/>
+    <circle cx="-32" cy="-5" r="22" fill="#FF69B4"/>
+    <circle cx="32" cy="-5" r="22" fill="#FF4D6D"/>
+    <path d="M0 36 C0 36 -25 18 -25 4 C-25 -5 -18 -11 -10 -11 C-5 -11 -2 -8 0 -4 C2 -8 5 -11 10 -11 C18 -11 25 -5 25 4 C25 18 0 36 0 36 Z" fill="#FF1493" opacity="0.85"/>
+  </g>
+  <text x="300" y="345" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#8E1442" font-weight="bold">Golden Sunset Together</text>
+  <text x="300" y="378" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#A62B5A">Replace with assets/images/memory-2.jpg</text>
+</svg>

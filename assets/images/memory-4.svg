@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450">
+  <defs>
+    <linearGradient id="bg4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4EC"/>
+      <stop offset="100%" stop-color="#FF9CC2"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg4)"/>
+  <g transform="translate(300,185)">
+    <rect x="-65" y="-10" width="130" height="70" rx="14" fill="#FFFFFF"/>
+    <rect x="-65" y="18" width="130" height="16" fill="#FFB3CE"/>
+    <rect x="-28" y="-50" width="10" height="40" rx="4" fill="#FF69B4"/>
+    <rect x="-5" y="-56" width="10" height="46" rx="4" fill="#FF1493"/>
+    <rect x="18" y="-50" width="10" height="40" rx="4" fill="#FF4D6D"/>
+    <ellipse cx="-23" cy="-62" rx="6" ry="10" fill="#FFD700"/>
+    <ellipse cx="0" cy="-68" rx="6" ry="10" fill="#FFD700"/>
+    <ellipse cx="23" cy="-62" rx="6" ry="10" fill="#FFD700"/>
+  </g>
+  <text x="300" y="345" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#9E1946" font-weight="bold">Sweetest Celebration Days</text>
+  <text x="300" y="378" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#B53864">Replace with assets/images/memory-4.jpg</text>
+</svg>

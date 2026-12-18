@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday, My fineshytt 💗</title>
+  <meta name="description" content="A romantic digital birthday surprise crafted with love.">
+
+  <!-- Google Fonts: Poppins, Dancing Script & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pin.css">
+  <link rel="stylesheet" href="css/teaser.css">
+  <link rel="stylesheet" href="css/opening-galaxy.css">
+  <link rel="stylesheet" href="css/memories-blur.css">
+  <link rel="stylesheet" href="css/snoopy-stickers.css">
+</head>
+
+<body>
+  <!-- Ambient Floating Hearts, Stars, Sparkles & Flower Petals -->
+  <div class="ambient-layer" id="ambient-layer" aria-hidden="true"></div>
+
+  <!-- Transition Sparkle Burst Overlay -->
+  <div class="transition-sparkles" id="transition-sparkles" aria-hidden="true"></div>
+
+  <!-- Full-Screen Fireworks Canvas & Wish Banner -->
+  <canvas id="fireworks-canvas" class="fireworks-canvas" aria-hidden="true"></canvas>
+  <div class="wish-overlay" id="wish-overlay" aria-live="polite" hidden>
+    <p class="wish-text">MAKE A WISH, MY FINESHYTT ✨</p>
+  </div>
+
+  <!-- 0. PIN LOCK SCREEN -->
+  <section id="pin-screen" class="pin-screen" aria-label="Masukkan Kode Rahasia">
+    <div class="opening-decorations" aria-hidden="true">
+      <span class="deco-item deco-flower-1">🌸</span>
+      <span class="deco-item deco-flower-2">🌷</span>
+      <span class="deco-item deco-flower-3">🌺</span>
+      <span class="deco-item deco-star-1">✨</span>
+      <span class="deco-item deco-star-2">⭐</span>
+      <span class="deco-item deco-star-3">🌟</span>
+      <span class="deco-item deco-heart-1">💗</span>
+      <span class="deco-item deco-heart-2">💖</span>
+    </div>
+
+    <div class="pin-card-wrap">
+      <div class="pin-top-flower" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="11" cy="11" r="6" fill="#F9A8D4" />
+          <circle cx="21" cy="11" r="6" fill="#F472B6" />
+          <circle cx="11" cy="21" r="6" fill="#F472B6" />
+          <circle cx="21" cy="21" r="6" fill="#F9A8D4" />
+          <circle cx="16" cy="16" r="4.2" fill="#FFF1F6" />
+        </svg>
+      </div>
+
+      <div class="pin-card glass-card" id="pin-card">
+        <h1 class="pin-title">For <span class="partner-name-inline">mutia</span>, my favorite person</h1>
+        <p class="pin-subtitle">masukan kode spesial nya 🌸</p>
+
+        <div class="pin-dots" id="pin-dots" role="status" aria-label="0 dari 6 digit dimasukkan">
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+          <span class="pin-dot"></span>
+        </div>
+
+        <p class="pin-feedback" id="pin-feedback" aria-live="polite"></p>
+
+        <div class="pin-keypad" id="pin-keypad" role="group" aria-label="Tombol PIN">
+          <button type="button" class="pin-key pin-key-digit" data-slot="0" data-digit="1">1</button>
+          <button type="button" class="pin-key pin-key-digit" data-slot="1" data-digit="2">2</button>
+          <button type="button" class="pin-key pin-key-digit" data-slot="2" data-digit="3">3</button>
+          <button type="button" class="pin-key pin-key-digit" data-slot="3" data-digit="4">4</button>
+          <button type="button" class="pin-key pin-key-digit" data-slot="4" data-digit="5">5</button>
+          <button type="button" class="pin-key pin-key-digit" data-slot="5" data-digit="6">6</button>
+          <button type="button" class="pin-key pin-key-digit" data-slot="6" data-digit="7">7</button>
+          <button type="button" class="pin-key pin-key-digit" data-slot="7" data-digit="8">8</button>
+          <button type="button" class="pin-key pin-key-digit" data-slot="8" data-digit="9">9</button>
+          <button type="button" id="pin-clear-btn" class="pin-key pin-key-clear" aria-label="Hapus digit">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+          <button type="button" class="pin-key pin-key-digit" data-slot="9" data-digit="0">0</button>
+          <button type="button" id="pin-submit-btn" class="pin-key pin-key-submit" aria-label="Konfirmasi PIN">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 7v4a3 3 0 0 1-3 3H6" />
+              <path d="m10 10-4 4 4 4" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 0.5 SNOOPY TEASER SCREEN (SHOWN RIGHT AFTER PIN UNLOCK) -->
+  <section id="teaser-screen" class="teaser-screen" aria-label="Kejutan Spesial" hidden>
+    <div class="opening-decorations" aria-hidden="true">
+      <span class="deco-item deco-flower-1">🌸</span>
+      <span class="deco-item deco-flower-2">🌷</span>
+      <span class="deco-item deco-flower-3">🌺</span>
+      <span class="deco-item deco-star-1">✨</span>
+      <span class="deco-item deco-star-2">⭐</span>
+      <span class="deco-item deco-star-3">🌟</span>
+      <span class="deco-item deco-heart-1">💗</span>
+      <span class="deco-item deco-heart-2">💖</span>
+    </div>
+
+    <div class="teaser-card glass-card">
+      <div class="teaser-confetti" id="teaser-confetti" aria-hidden="true"></div>
+
+      <div class="teaser-content">
+        <div class="opening-badge">✨ Special For Mutia ✨</div>
+        <h2 id="teaser-title" class="teaser-title">Aku punya sesuatu buat kamu</h2>
+
+        <div class="teaser-snoopy-stage">
+          <img id="teaser-snoopy-img" src="assets/images/stickers/transparan.gif" alt="Karakter Snoopy lucu"
+            class="teaser-snoopy-img">
+        </div>
+
+        <p id="teaser-question" class="teaser-question">kamu mau liat ga??</p>
+      </div>
+
+      <div class="teaser-actions" id="teaser-actions">
+        <button type="button" id="teaser-yes-btn" class="teaser-btn teaser-btn-yes">MAU BANGET!</button>
+        <button type="button" id="teaser-no-btn" class="teaser-btn teaser-btn-no">ENGGA</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. OPENING SCREEN (PASTEL GALAXY + DARK 3D VIDEO PORTAL + OPENING CARD) -->
+  <section id="opening-screen" class="opening-screen" aria-label="Birthday Surprise Opening" hidden>
+    <canvas id="opening-galaxy-canvas" class="opening-galaxy-canvas" aria-hidden="true"></canvas>
+
+    <div class="opening-decorations" aria-hidden="true">
+      <span class="deco-item deco-flower-1">🌸</span>
+      <span class="deco-item deco-flower-2">🌷</span>
+      <span class="deco-item deco-flower-3">🌺</span>
+      <span class="deco-item deco-star-1">✨</span>
+      <span class="deco-item deco-star-2">⭐</span>
+      <span class="deco-item deco-star-3">🌟</span>
+      <span class="deco-item deco-heart-1">💗</span>
+      <span class="deco-item deco-heart-2">💖</span>
+    </div>
+
+    <div class="galaxy-center-stage">
+      <div class="galaxy-portal-wrap" aria-label="Foto spesial">
+        <div class="galaxy-portal-aura" aria-hidden="true"></div>
+        <div class="galaxy-portal-coin">
+          <div class="portal-face portal-face-front">
+            <img src="assets/images/opening-photo.jpg" alt="Foto spesial mutia" class="portal-photo">
+          </div>
+          <div class="portal-face portal-face-back" aria-hidden="true">
+            <img src="assets/images/opening-photo.jpg" alt="" class="portal-photo">
+          </div>
+        </div>
+      </div>
+
+      <div class="opening-card glass-card">
+        <div class="opening-badge">✨ Your Special Day ✨</div>
+        <h1 class="opening-title">Happy Birthday, My fineshytt 💗</h1>
+        <p class="opening-subtitle">Someone special to me deserves something special from me...</p>
+        <button type="button" id="open-surprise-btn" class="btn btn-primary btn-glow">
+          <span>💗 open your surprise 💌</span>
+        </button>
+      </div>
+    </div>
+
+    <audio id="opening-audio" src="assets/music/WhatsApp Audio 2026-12-17 at 10.15.45.mpeg" loop preload="auto"></audio>
+  </section>
+
+  <!-- MAIN EXPERIENCE (Shown after Opening Screen fades out) -->
+  <div id="main-wrapper" class="main-wrapper" hidden>
+    <!-- Navigation & Sticky Music Bar -->
+    <header class="site-header">
+      <nav class="navbar glass-nav" aria-label="Main Navigation">
+        <a href="#birthday-card-section" class="nav-brand"
+          style="display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2; gap: 2px;">
+          <span class="nav-brand-main"><span aria-hidden="true">💗</span> For <span
+              class="partner-name-inline">mutia</span> <span aria-hidden="true">💗</span></span>
+          <span class="nav-brand-sub" style="display: block;">✨ from kanpik ✨</span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#birthday-card-section" class="nav-link">Greeting 💌</a></li>
+          <li><a href="#gift-section" class="nav-link">Gift Box 🎁</a></li>
+          <li><a href="#memories-section" class="nav-link">Memories 📸</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content" class="main-content">
+      <!-- HAPPY BIRTHDAY MUSIC PLAYER -->
+      <section class="music-section container" aria-label="Birthday Music Player">
+        <div class="music-player-card glass-card">
+          <div class="music-info">
+            <div class="music-disc" id="music-disc" aria-hidden="true">
+              <span class="music-note">🎵</span>
+            </div>
+            <div class="music-meta">
+              <p class="music-label">Birthday Soundtrack</p>
+              <h2 class="music-title" id="music-title">Shape of My Heart</h2>
+              <p class="music-status" id="music-status">Tekan Play Music untuk memutar lagu 🎶</p>
+            </div>
+          </div>
+
+          <div class="music-visualizer" id="music-equalizer" aria-hidden="true">
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+          </div>
+
+          <div class="music-controls">
+            <button type="button" id="play-music-btn" class="btn btn-music btn-play">
+              ▶ Play Music
+            </button>
+            <button type="button" id="pause-music-btn" class="btn btn-music btn-pause" disabled>
+              ⏸ Pause Music
+            </button>
+            <button type="button" id="next-music-btn" class="btn btn-music btn-soft"
+              aria-label="Ganti ke lagu berikutnya">
+              ⏭ Next Song
+            </button>
+          </div>
+        </div>
+
+        <div class="music-playlist" id="music-playlist" role="group" aria-label="Pilih Lagu">
+          <button type="button" class="track-pill is-active" data-track-index="0">
+            🎵 1. Shape of My Heart
+          </button>
+          <button type="button" class="track-pill" data-track-index="1">
+            🎵 2. Sempurna
+          </button>
+        </div>
+
+        <p class="music-hint" id="music-hint" hidden>
+          💡 Petunjuk: Pastikan file lagu MP3 Anda berada di
+          <code>assets/music/Shape of My Heart.mp3</code> atau <code>assets/music/Sempurna.mp3</code>.
+        </p>
+
+        <!-- HTML5 Audio Element (No Autoplay) -->
+        <audio id="birthday-audio" preload="none" src="assets/music/Shape of My Heart.mp3"></audio>
+
+        <img src="assets/images/stickers/stiker-4.png" alt="Stiker Snoopy bermain gitar"
+          class="snoopy-sticker snoopy-music-guitar" loading="lazy">
+      </section>
+
+      <!-- MAIN BIRTHDAY CARD -->
+      <section id="birthday-card-section" class="birthday-card-section container" aria-labelledby="birthday-heading">
+        <article class="birthday-card glass-card">
+          <div class="card-ribbon" aria-hidden="true">🎀 05 Juli 2010, Your Spesial Day🎀</div>
+
+          <div class="snoopy-hbd-wrap">
+            <img src="assets/images/stickers/hbd.gif" alt="Animasi Snoopy Happy Birthday"
+              class="snoopy-sticker snoopy-hbd-gif">
+          </div>
+
+          <header class="card-header">
+            <h2 id="birthday-heading" class="card-heading">Happy Birthday, My Princess</h2>
+            <p class="recipient-wrap">
+              Dear, <span class="partner-name" id="partner-name">mutia</span> 👑
+            </p>
+          </header>
+
+          <div class="love-letter-box">
+            <div id="typed-message" class="typed-message" aria-live="off"></div>
+            <span class="typing-cursor" id="typing-cursor" aria-hidden="true">|</span>
+          </div>
+
+          <div class="card-actions">
+            <button type="button" id="skip-typing-btn" class="btn btn-soft">
+              Tampilkan Semua Pesan ✨
+            </button>
+            <a href="#gift-section" class="btn btn-primary">
+              Lihat Kejutanmu, an. 🎁 ↓
+            </a>
+          </div>
+
+          <img src="assets/images/stickers/stiker-5.png" alt="Stiker Snoopy membawa surat cinta"
+            class="snoopy-sticker snoopy-float snoopy-card-letter" loading="lazy">
+        </article>
+      </section>
+
+      <!-- INTERACTIVE 3D GIFT BOX -->
+      <section id="gift-section" class="gift-section container" aria-labelledby="gift-heading">
+        <div class="gift-wrapper glass-card">
+          <p class="section-eyebrow">✨A Little Surprise Just For You ✨</p>
+          <h2 id="gift-heading" class="gift-title">YOU DESERVE THIS FROM ME</h2>
+          <p class="gift-instruction" id="gift-instruction">
+
+          </p>
+
+          <div class="snoopy-gift-row" aria-hidden="true">
+            <img src="assets/images/stickers/stiker-2.png" alt=""
+              class="snoopy-sticker snoopy-float snoopy-gift-love" loading="lazy">
+            <img src="assets/images/stickers/transparan.gif" alt=""
+              class="snoopy-sticker snoopy-gift-dance" loading="lazy">
+          </div>
+
+          <!-- 3D Gift Scene -->
+          <div class="gift-stage">
+            <div class="gift-glow" id="gift-glow" aria-hidden="true"></div>
+            <div class="gift-sparkles" id="gift-sparkles" aria-hidden="true"></div>
+
+            <div class="gift-box-3d" id="gift-box-3d" role="button" tabindex="0"
+              aria-label="Kotak kado 3D interaktif, tekan untuk membuka">
+              <!-- Lid -->
+              <div class="gift-lid">
+                <div class="lid-face lid-top">
+                  <div class="ribbon-cross-h"></div>
+                  <div class="ribbon-cross-v"></div>
+                </div>
+                <div class="lid-face lid-front"></div>
+                <div class="lid-face lid-back"></div>
+                <div class="lid-face lid-left"></div>
+                <div class="lid-face lid-right"></div>
+
+                <!-- 3D Ribbon Bow -->
+                <div class="gift-bow" aria-hidden="true">
+                  <span class="bow-loop bow-left"></span>
+                  <span class="bow-loop bow-right"></span>
+                  <span class="bow-knot"></span>
+                </div>
+              </div>
+
+              <!-- Box Body -->
+              <div class="gift-body">
+                <div class="body-face body-front">
+                  <span class="ribbon-v"></span>
+                  <span class="ribbon-h"></span>
+                </div>
+                <div class="body-face body-back">
+                  <span class="ribbon-v"></span>
+                </div>
+                <div class="body-face body-left">
+                  <span class="ribbon-h"></span>
+                </div>
+                <div class="body-face body-right">
+                  <span class="ribbon-h"></span>
+                </div>
+                <div class="body-face body-bottom"></div>
+                <div class="body-face body-inside"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="gift-controls">
+            <button type="button" id="open-gift-btn" class="btn btn-primary btn-glow">
+              Open Your Gift 🎁
+            </button>
+          </div>
+
+          <!-- Revealed Surprise Message -->
+          <div class="gift-surprise-message" id="gift-surprise-message" aria-live="polite" hidden>
+            <div class="surprise-heart-badge" aria-hidden="true">💖</div>
+            <p class="surprise-quote">
+              "Surprise! You are my favorite gift in life. I Really love you, FANSA!!! ❤️"
+            </p>
+            <div class="surprise-actions">
+              <button type="button" id="open-slideshow-btn" class="btn btn-primary">
+                Memory Slideshow 🎞️
+              </button>
+              <button type="button" id="replay-fireworks-btn" class="btn btn-soft">
+                Replay Fireworks 🎆
+              </button>
+              <a href="#memories-section" class="btn btn-soft">
+                Our Little Memories 📸 ↓
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MEMORY GALLERY (BONUS) -->
+      <section id="memories-section" class="memories-section container" aria-labelledby="memories-heading">
+        <div class="memories-header">
+          <p class="section-eyebrow">💞 Cherished Moments 💞</p>
+          <h2 id="memories-heading" class="section-title">Our Little Memories 📸</h2>
+          <p class="section-subtitle">
+            Setiap momen bersama kamu selalu jadi bagian favorit dalam hari aku.
+          </p>
+          <img src="assets/images/stickers/stiker-1.png" alt="Stiker Snoopy memegang kue ulang tahun"
+            class="snoopy-sticker snoopy-float-delay snoopy-memories-cake" loading="lazy">
+        </div>
+
+        <div class="memories-grid">
+          <figure class="memory-card glass-card" tabindex="0"
+            data-caption="di antara ramainya dunia, salah satu hal terbaik adalah bisa bertemu denganmu ✨">
+            <div class="memory-image-wrap">
+              <img src="assets/images/memories/memory-1.jpg" alt="Kenangan manis pertama kita bersama" loading="lazy">
+            </div>
+            <figcaption class="memory-caption">
+              <span class="memory-tag">Moment 01</span>
+              <p>di antara ramainya dunia, salah satu hal terbaik adalah bisa bertemu denganmu ✨</p>
+            </figcaption>
+          </figure>
+
+          <figure class="memory-card glass-card" tabindex="0"
+            data-caption="tempat yang sering kita datangi dulu mungkin akan terlupakan, tapi cerita kita disana akan terkenang 🌿💧">
+            <div class="memory-image-wrap">
+              <img src="assets/images/memories/memory-2.jpg" alt="Senja indah saat bersama" loading="lazy">
+            </div>
+            <figcaption class="memory-caption">
+              <span class="memory-tag">Moment 02</span>
+              <p>tempat yang sering kita datangi dulu mungkin akan terlupakan, tapi cerita kita disana akan terkenang 🌿💧</p>
+            </figcaption>
+          </figure>
+
+          <figure class="memory-card glass-card" tabindex="0"
+            data-caption="Sejauh apapun langkah membawa kita, semua kenangan di perjalanan ini akan selalu mempunyai tempatnya tersendiri 🏔️🤍">
+            <div class="memory-image-wrap">
+              <img src="assets/images/memories/memory-3.jpg" alt="Tawa bahagia dan foto candid" loading="lazy">
+            </div>
+            <figcaption class="memory-caption">
+              <span class="memory-tag">Moment 03</span>
+              <p>Sejauh apapun langkah membawa kita, semua kenangan di perjalanan ini akan selalu mempunyai tempatnya tersendiri 🏔️🤍</p>
+            </figcaption>
+          </figure>
+
+          <figure class="memory-card glass-card" tabindex="0"
+            data-caption="di antara banyaknya cerita di layar, ternyata momen duduk di sampingmu menjadi cerita favoritku 🎬💕">
+            <div class="memory-image-wrap">
+              <img src="assets/images/memories/memory-4.jpg" alt="Merayakan hari-hari spesial bersama" loading="lazy">
+            </div>
+            <figcaption class="memory-caption">
+              <span class="memory-tag">Moment 04</span>
+              <p>di antara banyaknya cerita di layar, ternyata momen duduk di sampingmu menjadi cerita favoritku 🎬💕</p>
+            </figcaption>
+          </figure>
+
+          <figure class="memory-card glass-card" tabindex="0"
+            data-caption="Mungkin terlihat sederhana bagi orang lain, tetapi bagiku, hal-hal kecil bersamamu selalu istimewa 🌻💗">
+            <div class="memory-image-wrap">
+              <img src="assets/images/memories/memory-5.jpg" alt="Malam berbintang yang hangat bersamamu" loading="lazy">
+            </div>
+            <figcaption class="memory-caption">
+              <span class="memory-tag">Moment 05</span>
+              <p>Mungkin terlihat sederhana bagi orang lain, tetapi bagiku, hal-hal kecil bersamamu selalu istimewa 🌻💗</p>
+            </figcaption>
+          </figure>
+
+          <figure class="memory-card glass-card" tabindex="0"
+            data-caption="Foto kecil yang tercetak sederhana, tetapi menyimpan cerita tentang pertama kali kita mengabadikan kebersamaan dalam satu bingkai 📸💓">
+            <div class="memory-image-wrap">
+              <img src="assets/images/memories/memory-6.jpg" alt="Selamanya bersama dalam setiap ulang tahun" loading="lazy">
+            </div>
+            <figcaption class="memory-caption">
+              <span class="memory-tag">Moment 06</span>
+              <p>Foto kecil yang tercetak sederhana, tetapi menyimpan cerita tentang pertama kali kita mengabadikan kebersamaan dalam satu bingkai 📸💓</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="memories-closing-wrap">
+          <div class="memories-closing-note glass-card">
+            <div class="closing-note-sparkles" aria-hidden="true">
+              <span class="closing-deco closing-deco-tl">🌸</span>
+              <span class="closing-deco closing-deco-tr">✨</span>
+              <span class="closing-deco closing-deco-bl">✨</span>
+              <span class="closing-deco closing-deco-br">🌷</span>
+            </div>
+
+            <div class="closing-note-badge">✨ Our Little Promise ✨</div>
+
+            <div class="closing-note-divider" aria-hidden="true">
+              <span class="closing-divider-line"></span>
+              <span class="closing-divider-heart">💗</span>
+              <span class="closing-divider-line"></span>
+            </div>
+
+            <p class="memories-closing-text">
+              Jika suatu hari kamu lupa bagaimana semuanya dimulai, semoga foto-foto ini bisa mengingatkan betapa indahnya setiap perjalanan yang pernah kita lalui. semoga kita masih bisa merasakan bahagia yang sama seperti saat semua kenangan ini tercipta dan Terima kasih sudah menjadi bagian dari cerita yang ingin selalu aku ingat 💞💕
+            </p>
+
+            <div class="closing-note-divider closing-note-divider-bottom" aria-hidden="true">
+              <span class="closing-divider-line"></span>
+              <span class="closing-divider-heart">🫶</span>
+              <span class="closing-divider-line"></span>
+            </div>
+          </div>
+
+          <img src="assets/images/stickers/stiker-3.png" alt="Stiker Snoopy penuh cinta"
+            class="snoopy-sticker snoopy-float snoopy-closing-hearts" loading="lazy">
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Made with endless love for <span class="partner-name-inline">mutia</span> 💗</p>
+      <a href="#birthday-card-section" class="back-to-top">Back to Top ↑</a>
+    </footer>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div id="memory-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-content glass-card">
+      <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Tutup pratinjau foto">✕</button>
+      <img id="lightbox-img" src="" alt="">
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- ROMANTIC AUTO PHOTO POP-UP SLIDESHOW -->
+  <section id="photo-slideshow-modal" class="slideshow-modal" role="dialog" aria-modal="true"
+    aria-labelledby="slideshow-heading" hidden>
+    <div class="slideshow-backdrop" id="slideshow-backdrop"></div>
+
+    <!-- Floating Hearts, Sparkles & Flower Decorations inside Slideshow -->
+    <div class="slideshow-decorations" id="slideshow-decorations" aria-hidden="true">
+      <span class="ss-deco ss-deco-1">💗</span>
+      <span class="ss-deco ss-deco-2">🌸</span>
+      <span class="ss-deco ss-deco-3">✨</span>
+      <span class="ss-deco ss-deco-4">💖</span>
+      <span class="ss-deco ss-deco-5">🌷</span>
+      <span class="ss-deco ss-deco-6">✨</span>
+      <span class="ss-deco ss-deco-7">💕</span>
+      <span class="ss-deco ss-deco-8">🌺</span>
+    </div>
+
+    <div class="slideshow-container">
+      <!-- Top Bar: Synced Music Control Pill (Never Blocked) + Close Button -->
+      <div class="slideshow-top-bar">
+        <div class="slideshow-music-pill glass-card" aria-label="Kontrol Musik Cepat">
+          <span class="ss-music-icon" id="ss-music-icon" aria-hidden="true">🎵</span>
+          <span class="ss-music-label" id="ss-music-label">Shape of My Heart</span>
+          <div class="ss-music-actions">
+            <button type="button" id="slideshow-play-btn" class="btn btn-music btn-play ss-btn-mini"
+              aria-label="Putar musik">
+              ▶ Play
+            </button>
+            <button type="button" id="slideshow-pause-btn" class="btn btn-music btn-pause ss-btn-mini"
+              aria-label="Jeda musik" disabled>
+              ⏸ Pause
+            </button>
+            <button type="button" id="slideshow-next-track-btn" class="btn btn-music btn-soft ss-btn-mini"
+              aria-label="Lagu berikutnya">
+              ⏭
+            </button>
+          </div>
+        </div>
+
+        <button type="button" id="slideshow-close-btn" class="slideshow-close-btn" aria-label="Tutup slideshow foto">
+          ✕ Close
+        </button>
+      </div>
+
+      <!-- Slideshow Stage -->
+      <div class="slideshow-stage glass-card">
+        <header class="slideshow-header">
+          <p class="slideshow-eyebrow">✨ Sweet Memories Together ✨</p>
+          <h2 id="slideshow-heading" class="slideshow-title">A Thousand Memories, One Spesial You</h2>
+          <div class="slideshow-meta-row">
+            <span id="slideshow-counter" class="slideshow-counter">1 / 6</span>
+            <div id="slideshow-dots" class="slideshow-dots" aria-hidden="true"></div>
+          </div>
+        </header>
+
+        <!-- Polaroid Photo Frame -->
+        <div class="polaroid-viewport" id="polaroid-viewport">
+          <figure class="polaroid-card" id="polaroid-card">
+            <div class="polaroid-frame">
+              <img id="slideshow-img" src="" alt="Foto kenangan romantis">
+            </div>
+            <figcaption id="slideshow-caption" class="polaroid-caption"></figcaption>
+          </figure>
+        </div>
+
+        <!-- Ending Romantic Message (Shown after all photos finish) -->
+        <div class="slideshow-ending" id="slideshow-ending" aria-live="polite" hidden>
+          <div class="ending-badge" aria-hidden="true">🤍🌷✨</div>
+          <p class="ending-quote">
+            "Every Picture Has a Story, and You're My Favorite Story. I Love You! 🫶🤍"
+          </p>
+          <div class="ending-actions">
+            <button type="button" id="slideshow-replay-btn" class="btn btn-primary btn-glow">
+              Replay Slideshow 🔁
+            </button>
+            <button type="button" id="slideshow-ending-close-btn" class="btn btn-soft">
+              Close Popup ✕
+            </button>
+          </div>
+        </div>
+
+        <!-- Photo Navigation Controls -->
+        <div class="slideshow-controls" id="slideshow-controls">
+          <button type="button" id="slideshow-prev-btn" class="btn btn-soft ss-nav-btn">
+            ◀ Previous
+          </button>
+          <button type="button" id="slideshow-replay-inline-btn" class="btn btn-soft ss-nav-btn">
+            🔁 Replay
+          </button>
+          <button type="button" id="slideshow-next-btn" class="btn btn-primary ss-nav-btn">
+            Next ▶
+          </button>
+        </div>
+
+        <p class="slideshow-asset-hint" id="slideshow-asset-hint" hidden>
+          💡 Petunjuk: Simpan foto asli Anda di <code>assets/images/memories/memory-1.jpg</code> sampai
+          <code>memory-6.jpg</code>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/script.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFD6E7"/>
+      <stop offset="50%" stop-color="#FFEAF2"/>
+      <stop offset="100%" stop-color="#FFC2DC"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg3)"/>
+  <g transform="translate(300,185)">
+    <circle cx="0" cy="0" r="85" fill="#FFFFFF" opacity="0.85"/>
+    <rect x="-48" y="-32" width="96" height="68" rx="12" fill="#FF69B4"/>
+    <circle cx="0" cy="4" r="22" fill="#FFFFFF"/>
+    <circle cx="0" cy="4" r="14" fill="#FF1493"/>
+    <rect x="-24" y="-44" width="32" height="16" rx="5" fill="#FF4D6D"/>
+    <circle cx="32" cy="-16" r="5" fill="#FFD700"/>
+  </g>
+  <text x="300" y="345" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#9E1946" font-weight="bold">Little Laughs &amp; Candid Shots</text>
+  <text x="300" y="378" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#B53864">Replace with assets/images/memory-3.jpg</text>
+</svg>
